@@ -11,7 +11,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                url: 'https://github.com/YOUR-GITHUB-USERNAME/devsecops-jenkins-github.git'
+                url: 'https://github.com/Ravihattarki/devsecops-jenkins-github.git'
             }
         }
 
