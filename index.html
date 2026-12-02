@@ -1,10 +1,792 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>DevSecOps Project</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="A responsive football player gallery featuring legendary players."
+  />
+  <title>Football Elite</title>
+
+  <style>
+    :root {
+      --background: #07120d;
+      --surface: #0e2017;
+      --surface-light: #173326;
+      --primary: #c9ff57;
+      --primary-dark: #91cf1c;
+      --text: #f7fff9;
+      --muted: #9eb4a5;
+      --border: rgba(255, 255, 255, 0.11);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(201, 255, 87, 0.14), transparent 28%),
+        radial-gradient(circle at 90% 25%, rgba(34, 152, 90, 0.16), transparent 24%),
+        var(--background);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 18, 13, 0.8);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-content {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      color: var(--background);
+      background: var(--primary);
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(201, 255, 87, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 52px;
+      padding-top: 70px;
+      padding-bottom: 80px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      padding: 9px 14px;
+      color: var(--primary);
+      background: rgba(201, 255, 87, 0.09);
+      border: 1px solid rgba(201, 255, 87, 0.24);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 0 7px rgba(201, 255, 87, 0.09);
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      font-size: clamp(3.2rem, 7vw, 6.7rem);
+      line-height: 0.92;
+      letter-spacing: -0.07em;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--primary);
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: 0.24s ease;
+    }
+
+    .button-primary {
+      color: #0b130d;
+      background: var(--primary);
+      box-shadow: 0 14px 32px rgba(201, 255, 87, 0.16);
+    }
+
+    .button-primary:hover {
+      background: #d7ff83;
+      transform: translateY(-3px);
+    }
+
+    .button-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(201, 255, 87, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      min-height: 510px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: 12% 2%;
+      background: var(--primary);
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.12;
+    }
+
+    .hero-card {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: linear-gradient(145deg, #173326, #09150e);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      transform: rotate(2.5deg);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(7, 18, 13, 0.95), transparent 55%),
+        linear-gradient(140deg, rgba(201, 255, 87, 0.16), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(0.85) contrast(1.05);
+    }
+
+    .hero-number {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.22);
+      font-size: 7rem;
+      font-weight: 950;
+      letter-spacing: -0.08em;
+    }
+
+    .hero-player-info {
+      position: absolute;
+      z-index: 2;
+      right: 30px;
+      bottom: 30px;
+      left: 30px;
+    }
+
+    .hero-player-info small {
+      color: var(--primary);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-player-info h2 {
+      margin-top: 7px;
+      font-size: 2.15rem;
+    }
+
+    .floating-stat {
+      position: absolute;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 17px;
+      background: rgba(14, 32, 23, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .floating-stat strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    .floating-stat span {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .stat-one {
+      top: 50px;
+      left: -38px;
+    }
+
+    .stat-two {
+      right: -30px;
+      bottom: 92px;
+    }
+
+    .players-section {
+      padding: 80px 0 110px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      margin-top: 10px;
+      font-size: clamp(2.1rem, 4vw, 3.5rem);
+      letter-spacing: -0.045em;
+    }
+
+    .search-box {
+      width: min(100%, 300px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 48px;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      outline: 0;
+    }
+
+    .search-box input::placeholder {
+      color: #73877a;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .player-card {
+      position: relative;
+      min-height: 445px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.19);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .player-card:hover {
+      border-color: rgba(201, 255, 87, 0.4);
+      transform: translateY(-10px);
+    }
+
+    .player-image {
+      width: 100%;
+      height: 100%;
+      min-height: 445px;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.5s ease;
+    }
+
+    .player-card:hover .player-image {
+      transform: scale(1.05);
+    }
+
+    .player-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      background: linear-gradient(to top, rgba(5, 14, 9, 0.98) 5%, transparent 68%);
+    }
+
+    .player-country {
+      align-self: flex-start;
+      margin-bottom: 9px;
+      padding: 6px 9px;
+      color: #d9ff8a;
+      background: rgba(201, 255, 87, 0.12);
+      border: 1px solid rgba(201, 255, 87, 0.2);
+      border-radius: 7px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .player-name {
+      font-size: 1.42rem;
+      letter-spacing: -0.03em;
+    }
+
+    .player-position {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .player-action {
+      width: 42px;
+      height: 42px;
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      display: grid;
+      place-items: center;
+      color: var(--background);
+      background: var(--primary);
+      border: 0;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      font-weight: 900;
+      opacity: 0;
+      transform: translateY(-7px);
+      transition: 0.25s ease;
+    }
+
+    .player-card:hover .player-action {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 50px 20px;
+      color: var(--muted);
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-content strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 1000px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 55px;
+      }
+
+      .hero-copy {
+        max-width: 720px;
+      }
+
+      .hero-image-wrapper {
+        width: min(100%, 660px);
+        min-height: 590px;
+        margin: 10px auto 0;
+      }
+
+      .players-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 26px, 1180px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        gap: 38px;
+        padding-top: 45px;
+      }
+
+      h1 {
+        font-size: clamp(3.15rem, 17vw, 4.8rem);
+      }
+
+      .hero-image-wrapper {
+        min-height: 470px;
+      }
+
+      .hero-card {
+        transform: none;
+      }
+
+      .stat-one {
+        top: 18px;
+        left: 12px;
+      }
+
+      .stat-two {
+        right: 12px;
+        bottom: 105px;
+      }
+
+      .section-heading {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .players-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .player-card,
+      .player-image {
+        min-height: 520px;
+      }
+
+      .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Welcome to DevSecOps CI/CD Pipeline with Trivy Scan</h1>
-    <p>Deployed using Jenkins and GitHub.</p>
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a class="brand" href="#">
+        <span class="brand-mark">⚽</span>
+        FOOTBALL ELITE
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#players">Players</a></li>
+        <li><a href="#players">Legends</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">
+          <span class="pulse"></span>
+          The beautiful game
+        </div>
+
+        <h1>
+          Meet the
+          <span>football icons.</span>
+        </h1>
+
+        <p class="hero-copy">
+          Explore a showcase of players who define modern football through
+          exceptional skill, speed, creativity and determination.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#players">
+            Explore players
+            <span>↓</span>
+          </a>
+          <a class="button button-secondary" href="#about">
+            About this page
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <div class="hero-glow"></div>
+
+        <article class="hero-card">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/500px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg"
+            alt="Cristiano Ronaldo playing football"
+          />
+
+          <div class="hero-number">07</div>
+
+          <div class="hero-player-info">
+            <small>Featured player</small>
+            <h2>Cristiano Ronaldo</h2>
+          </div>
+        </article>
+
+        <div class="floating-stat stat-one">
+          <span style="font-size: 1.5rem">🏆</span>
+          <div>
+            <strong>Elite</strong>
+            <span>Champion mentality</span>
+          </div>
+        </div>
+
+        <div class="floating-stat stat-two">
+          <span style="font-size: 1.5rem">⚡</span>
+          <div>
+            <strong>CR7</strong>
+            <span>Portugal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="players-section" id="players">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Player collection</div>
+            <h2>Icons of the game</h2>
+          </div>
+
+          <label class="search-box">
+            <span>⌕</span>
+            <input
+              id="playerSearch"
+              type="search"
+              placeholder="Search a player..."
+              aria-label="Search a football player"
+            />
+          </label>
+        </div>
+
+        <div class="players-grid" id="playersGrid">
+          <article
+            class="player-card"
+            data-player="cristiano ronaldo portugal forward"
+          >
+            <img
+              class="player-image"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Cristiano_Ronaldo_2013-06-10.jpg/250px-Cristiano_Ronaldo_2013-06-10.jpg"
+              alt="Cristiano Ronaldo"
+              loading="lazy"
+            />
+            <button class="player-action" aria-label="View Cristiano Ronaldo">↗</button>
+            <div class="player-overlay">
+              <span class="player-country">Portugal</span>
+              <h3 class="player-name">Cristiano Ronaldo</h3>
+              <p class="player-position">Forward · Number 7</p>
+            </div>
+          </article>
+
+          <article
+            class="player-card"
+            data-player="lionel messi argentina forward playmaker"
+          >
+            <img
+              class="player-image"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Lionel_Messi_20180626_%283x4_cropped%29.jpg/250px-Lionel_Messi_20180626_%283x4_cropped%29.jpg"
+              alt="Lionel Messi"
+              loading="lazy"
+            />
+            <button class="player-action" aria-label="View Lionel Messi">↗</button>
+            <div class="player-overlay">
+              <span class="player-country">Argentina</span>
+              <h3 class="player-name">Lionel Messi</h3>
+              <p class="player-position">Forward · Number 10</p>
+            </div>
+          </article>
+
+          <article
+            class="player-card"
+            data-player="kylian mbappe france forward"
+          >
+            <img
+              class="player-image"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/330px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg"
+              alt="Kylian Mbappe"
+              loading="lazy"
+            />
+            <button class="player-action" aria-label="View Kylian Mbappe">↗</button>
+            <div class="player-overlay">
+              <span class="player-country">France</span>
+              <h3 class="player-name">Kylian Mbappé</h3>
+              <p class="player-position">Forward · Number 10</p>
+            </div>
+          </article>
+
+          <article
+            class="player-card"
+            data-player="erling haaland norway striker"
+          >
+            <img
+              class="player-image"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Erling_Haaland_France_v_Norway_26_June_26-008.jpg/960px-Erling_Haaland_France_v_Norway_26_June_26-008.jpg"
+              alt="Erling Haaland"
+              loading="lazy"
+            />
+            <button class="player-action" aria-label="View Erling Haaland">↗</button>
+            <div class="player-overlay">
+              <span class="player-country">Norway</span>
+              <h3 class="player-name">Erling Haaland</h3>
+              <p class="player-position">Striker · Number 9</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          No player matches your search.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about">
+    <div class="container footer-content">
+      <p><strong>Football Elite</strong> · A responsive player showcase</p>
+      <p>Made for football fans ⚽</p>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("playerSearch");
+    const playerCards = [...document.querySelectorAll(".player-card")];
+    const emptyState = document.getElementById("emptyState");
+
+    searchInput.addEventListener("input", function () {
+      const query = this.value.trim().toLowerCase();
+      let visiblePlayers = 0;
+
+      playerCards.forEach((card) => {
+        const searchableText = card.dataset.player.toLowerCase();
+        const matches = searchableText.includes(query);
+
+        card.style.display = matches ? "block" : "none";
+
+        if (matches) {
+          visiblePlayers += 1;
+        }
+      });
+
+      emptyState.style.display = visiblePlayers === 0 ? "block" : "none";
+    });
+
+    document.querySelectorAll(".player-action").forEach((button) => {
+      button.addEventListener("click", () => {
+        const playerName =
+          button.parentElement.querySelector(".player-name").textContent;
+
+        alert(`${playerName} selected`);
+      });
+    });
+  </script>
 </body>
 </html>
